@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Mail, ShieldCheck, Briefcase, Building, Users } from 'lucide-react';
 import '../styles/ForgotPassword.css';
 
-const API_BASE_URL = 'http://localhost:9000/api';
+const API_BASE_URL = `${process.env.REACT_APP_API_URL || 'http://localhost:9000'}/api`;
 
 const ForgotPassword = () => {
     const navigate = useNavigate();

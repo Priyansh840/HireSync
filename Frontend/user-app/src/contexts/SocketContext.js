@@ -16,7 +16,7 @@ export const SocketProvider = ({ children }) => {
         
         if (token && userStr) {
             const user = JSON.parse(userStr);
-            const newSocket = io('http://localhost:9000');
+            const newSocket = io(process.env.REACT_APP_API_URL || 'http://localhost:9000');
             
             newSocket.on('connect', () => {
                 newSocket.emit('join', user._id || user.id);

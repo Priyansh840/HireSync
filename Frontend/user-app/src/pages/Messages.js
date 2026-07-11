@@ -17,7 +17,7 @@ const Messages = () => {
     
     // Fetch conversations
     useEffect(() => {
-        fetch('http://localhost:9000/message/conversations', {
+        fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:9000'}/message/conversations`, {
             headers: { 'Authorization': `Bearer ${token}` }
         })
         .then(res => res.json())
@@ -28,7 +28,7 @@ const Messages = () => {
     // Fetch active conversation messages
     useEffect(() => {
         if (activeConversation) {
-            fetch(`http://localhost:9000/message/${activeConversation._id}`, {
+            fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:9000'}/message/${activeConversation._id}`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             })
             .then(res => res.json())
@@ -60,7 +60,7 @@ const Messages = () => {
                             return conv;
                         });
                     } else {
-                        fetch('http://localhost:9000/message/conversations', {
+                        fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:9000'}/message/conversations`, {
                             headers: { 'Authorization': `Bearer ${token}` }
                         })
                         .then(res => res.json())
@@ -92,7 +92,7 @@ const Messages = () => {
         const receiverId = isJobSeeker ? activeConversation.companyUser._id : activeConversation.jobSeeker._id;
 
         try {
-            const response = await fetch('http://localhost:9000/message/send', {
+            const response = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:9000'}/message/send`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -132,7 +132,7 @@ const Messages = () => {
         if (!window.confirm(`Are you sure you want to delete this chat${deleteForEveryone ? ' for everyone' : ' for yourself'}?`)) return;
 
         try {
-            const response = await fetch(`http://localhost:9000/message/conversations/${activeConversation._id}`, {
+            const response = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:9000'}/message/conversations/${activeConversation._id}`, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
@@ -198,7 +198,7 @@ const Messages = () => {
                             >
                                 <div className="avatar">
                                     {otherUser?.profilePic || otherUser?.profilePhoto ? (
-                                        <img src={`http://localhost:9000${otherUser.profilePic || otherUser.profilePhoto}`} alt={otherName} />
+                                        <img src={`${process.env.REACT_APP_API_URL || 'http://localhost:9000'}${otherUser.profilePic || otherUser.profilePhoto}`} alt={otherName} />
                                     ) : (
                                         <div className="avatar-placeholder">{getInitials(otherName)}</div>
                                     )}
@@ -233,7 +233,7 @@ const Messages = () => {
                             <div className="chat-user-info" onClick={() => setShowInfo(!showInfo)} style={{ cursor: 'pointer' }}>
                                 <div className="avatar">
                                     { activeOtherUser?.profilePic ? (
-                                        <img src={`http://localhost:9000${activeOtherUser.profilePic}`} alt="Avatar" />
+                                        <img src={`${process.env.REACT_APP_API_URL || 'http://localhost:9000'}${activeOtherUser.profilePic}`} alt="Avatar" />
                                     ) : (
                                         <div className="avatar-placeholder">
                                             {getInitials(activeOtherName)}
@@ -278,7 +278,7 @@ const Messages = () => {
                                                 {!isMine && (
                                                     <div className="msg-avatar">
                                                         {activeOtherUser?.profilePic ? 
-                                                            <img src={`http://localhost:9000${activeOtherUser.profilePic}`} alt="Avatar" /> :
+                                                            <img src={`${process.env.REACT_APP_API_URL || 'http://localhost:9000'}${activeOtherUser.profilePic}`} alt="Avatar" /> :
                                                             <div className="avatar-placeholder small">{getInitials(activeOtherName)}</div>
                                                         }
                                                     </div>
@@ -341,7 +341,7 @@ const Messages = () => {
                     <div className="info-profile">
                         <div className="avatar large">
                             { activeOtherUser?.profilePic ? (
-                                <img src={`http://localhost:9000${activeOtherUser.profilePic}`} alt="Avatar" />
+                                <img src={`${process.env.REACT_APP_API_URL || 'http://localhost:9000'}${activeOtherUser.profilePic}`} alt="Avatar" />
                             ) : (
                                 <div className="avatar-placeholder">{getInitials(activeOtherName)}</div>
                             )}

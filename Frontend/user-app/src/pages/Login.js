@@ -98,7 +98,7 @@ const Login = () => {
         window.location.href = `https://github.com/login/oauth/authorize?client_id=${clientId}&scope=user:email`;
     } else if (platform === 'LinkedIn') {
         const clientId = process.env.REACT_APP_LINKEDIN_CLIENT_ID || 'YOUR_LINKEDIN_CLIENT_ID_HERE';
-        const redirectUri = encodeURIComponent('http://localhost:3000/auth/linkedin/callback');
+        const redirectUri = encodeURIComponent(window.location.origin + '/auth/linkedin/callback');
         window.location.href = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${clientId}&redirect_uri=${redirectUri}&scope=r_liteprofile%20r_emailaddress`;
     }
   };
