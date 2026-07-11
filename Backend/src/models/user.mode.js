@@ -1,0 +1,1 @@
+// Deprecated and cleared. Repositories split into jobSeeker.model.js and companyUser.model.js
