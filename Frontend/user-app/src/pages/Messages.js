@@ -158,6 +158,12 @@ const Messages = () => {
 
     const getInitials = (name) => name ? name.charAt(0).toUpperCase() : '?';
 
+    const getAvatarUrl = (url) => {
+        if (!url) return '';
+        if (url.startsWith('http')) return url;
+        return `${process.env.REACT_APP_API_URL || 'http://localhost:9000'}${url}`;
+    };
+
     // Helper to group messages by date
     const groupMessagesByDate = (msgs) => {
         const groups = {};
@@ -198,7 +204,7 @@ const Messages = () => {
                             >
                                 <div className="avatar">
                                     {otherUser?.profilePic || otherUser?.profilePhoto ? (
-                                        <img src={`${process.env.REACT_APP_API_URL || 'http://localhost:9000'}${otherUser.profilePic || otherUser.profilePhoto}`} alt={otherName} />
+                                        <img src={getAvatarUrl(otherUser.profilePic || otherUser.profilePhoto)} alt={otherName} />
                                     ) : (
                                         <div className="avatar-placeholder">{getInitials(otherName)}</div>
                                     )}
@@ -233,7 +239,7 @@ const Messages = () => {
                             <div className="chat-user-info" onClick={() => setShowInfo(!showInfo)} style={{ cursor: 'pointer' }}>
                                 <div className="avatar">
                                     { activeOtherUser?.profilePic ? (
-                                        <img src={`${process.env.REACT_APP_API_URL || 'http://localhost:9000'}${activeOtherUser.profilePic}`} alt="Avatar" />
+                                        <img src={getAvatarUrl(activeOtherUser.profilePic)} alt="Avatar" />
                                     ) : (
                                         <div className="avatar-placeholder">
                                             {getInitials(activeOtherName)}
@@ -278,7 +284,7 @@ const Messages = () => {
                                                 {!isMine && (
                                                     <div className="msg-avatar">
                                                         {activeOtherUser?.profilePic ? 
-                                                            <img src={`${process.env.REACT_APP_API_URL || 'http://localhost:9000'}${activeOtherUser.profilePic}`} alt="Avatar" /> :
+                                                            <img src={getAvatarUrl(activeOtherUser.profilePic)} alt="Avatar" /> :
                                                             <div className="avatar-placeholder small">{getInitials(activeOtherName)}</div>
                                                         }
                                                     </div>
@@ -341,7 +347,7 @@ const Messages = () => {
                     <div className="info-profile">
                         <div className="avatar large">
                             { activeOtherUser?.profilePic ? (
-                                <img src={`${process.env.REACT_APP_API_URL || 'http://localhost:9000'}${activeOtherUser.profilePic}`} alt="Avatar" />
+                                <img src={getAvatarUrl(activeOtherUser.profilePic)} alt="Avatar" />
                             ) : (
                                 <div className="avatar-placeholder">{getInitials(activeOtherName)}</div>
                             )}
